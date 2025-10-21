@@ -1,0 +1,23 @@
+CREATE DATABASE IF NOT EXISTS ai_finance CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ai_finance;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120),
+  email VARCHAR(200) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS goals (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  name VARCHAR(255),
+  type VARCHAR(50),
+  priority INT DEFAULT 5,
+  target_amount DECIMAL(12,2),
+  months_until_target INT,
+  current_saved DECIMAL(12,2) DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

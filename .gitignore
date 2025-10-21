@@ -1,0 +1,5 @@
+# Ignore the main node_modules directory
+node_modules/
+
+# Ignore any nested node_modules directories
+**/node_modules/
